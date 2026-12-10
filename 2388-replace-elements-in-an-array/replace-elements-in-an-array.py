@@ -8,5 +8,6 @@ class Solution:
         for [n, m] in operations:
             idx = idx_map[n]
             nums[idx] = m
+            idx_map.pop(n)
             idx_map[m] = idx
         return nums
