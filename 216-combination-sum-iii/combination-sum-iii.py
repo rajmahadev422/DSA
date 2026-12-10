@@ -7,7 +7,7 @@ class Solution:
         if len(sub) == k and tot == t:
             self.ans.append(sub.copy())
             return
-            
+
         if idx >= len(arr) or tot > t or len(sub) > k:
             return
         
@@ -20,6 +20,11 @@ class Solution:
         arr = []
         for i in range(1, 10):
             arr.append(i)
+        max_sum = 0
+        for i in range(9 - k, 9):
+            max_sum += arr[i]
+        if max_sum < n:
+            return []
         self.arr = arr
         self.ans = []
         self.target = n
