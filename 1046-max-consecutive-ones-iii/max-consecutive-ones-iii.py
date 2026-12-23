@@ -5,9 +5,10 @@ class Solution:
         for j in range(len(nums)):
             if nums[j] == 0:
                 c += 1
-            while i <= j and c > k:
+            if c > k:
                 if nums[i] == 0:
                     c -= 1
                 i += 1
-            ans = max(ans, (j - i) + 1)
+            if c <= k:
+                ans = max(ans, (j - i) + 1)
         return ans
