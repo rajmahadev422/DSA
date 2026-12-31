@@ -1,51 +1,38 @@
 class Solution:
-    def dfs(self, grid: list[list[int]], i: int, j: int, p: int):
-        n, m = self.n, self.m
-        if i < 0 or j < 0 or i >= n or j >= m or grid[i][j] == 0 or grid[i][j] == 2:
-            return
-        
-        grid[i][j] = 2
-
-        self.vis[i][j] = min(p, self.vis[i][j])
-        # print(self.vis[i][j], p)
-        if i + 1 < n:
-            self.dfs(grid, i + 1, j, p+1)
-        if i - 1 >= 0:
-            self.dfs(grid, i - 1, j, p+1)
-        if j + 1 < m:
-            self.dfs(grid, i, j + 1, p+1)
-        if j - 1 >= 0:
-            self.dfs(grid, i, j - 1, p+1)
-        
-        grid[i][j] = 1
-
     def orangesRotting(self, grid: list[list[int]]) -> int:
         n, m = len(grid), len(grid[0])
-        self.n = n
-        self.m = m
-        self.vis = [[float('inf') for _ in range(m)] for _ in range(n)] 
-
+        
+        grid_copy = grid.copy()
+        
+        fresh = 0
+        queue = deque()
+        
         for i in range(n):
             for j in range(m):
-                if grid[i][j] == 2:
-                    self.vis[i][j] = -1
-                    if i + 1 < n:
-                        self.dfs(grid, i + 1, j, 1)
-                    if i - 1 >= 0:
-                        self.dfs(grid, i - 1, j, 1)
-                    if j + 1 < m:
-                        self.dfs(grid, i, j + 1, 1)
-                    if j - 1 >= 0:
-                        self.dfs(grid, i, j - 1, 1)
-                elif grid[i][j] == 0:
-                    self.vis[i][j] = -1
+                if grid_copy[i][j] == 2:
+                    queue.append((i, j))
+                elif grid_copy[i][j] == 1:
+                    fresh += 1
+        minutes = 0
         
-        ans = 0
-
-        for ele in self.vis:
-            for e in ele:
-                ans = max(e, ans)
-        if ans == float('inf'):
+        while len(queue) != 0 and fresh > 0:
+            minutes += 1
+            
+            total_rotten = len(queue)
+            
+            for _ in range(total_rotten):
+                i, j = queue.popleft()
+                for dx, dy in [(1, 0), (-1, 0), (0, 1), (0, -1)]:
+                    new_i, new_j = i + dx, j + dy
+                    if new_i < 0 or new_j < 0 or new_j >= m or new_i >= n:
+                        continue
+                    if grid_copy[new_i][new_j] == 0 or grid_copy[new_i][new_j] == 2:
+                        continue
+                    
+                    fresh -= 1
+                    grid_copy[new_i][new_j] = 2
+                    queue.append((new_i, new_j))
+        if fresh > 0:
             return -1
-        return ans
-        
+        return minutes
+    
